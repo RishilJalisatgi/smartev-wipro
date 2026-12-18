@@ -1,0 +1,53 @@
+[boot   ] controller pid=4252 started sensor simulator pid=4254 (pipes: sync + frames)
+[boot   ] initial battery 80.00%, drive length 70 s
+[t=000] DRIVER    request 40 km/h
+[t=000] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=005] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=010] DRIVER    request 90 km/h
+[t=010] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=015] SECURITY  REJECT unknown CAN id 0x666 (len 2)
+[t=015] SECURITY  REJECT wrong length id 0x100: got 5, expected 2
+[t=015] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=CAN_UNKNOWN_ID|CAN_BAD_LENGTH
+[t=016] SECURITY  FLOOD id 0x100: 8 frames in one tick (limit 5), frames dropped
+[t=017] SECURITY  REJECT bad checksum id 0x100: got 0x59, expected 0x03
+[t=020] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=020] CAMERA    distance 19.00 m
+[t=020] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=021] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=021] CAMERA    distance 19.00 m
+[t=022] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=022] CAMERA    distance 19.00 m
+[t=023] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=023] CAMERA    distance 19.00 m
+[t=024] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=024] CAMERA    distance 19.00 m
+[t=025] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=025] CAMERA    distance 19.00 m
+[t=025] B-STUB    road closed frame: row 4 col 7 (forward to navigation)
+[t=025] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=026] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=026] CAMERA    distance 19.00 m
+[t=027] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=027] CAMERA    distance 19.00 m
+[t=028] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=028] CAMERA    distance 19.00 m
+[t=029] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=029] CAMERA    distance 19.00 m
+[t=030] OBSTACLE  sensors report obstacle cleared
+[t=030] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=035] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=040] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=045] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=050] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=055] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=060] B-STUB    OBD request mode 0x01 pid 0x0D (not answered by stub)
+[t=060] B-STUB    OBD request mode 0x01 pid 0x05 (not answered by stub)
+[t=060] B-STUB    OBD request mode 0x01 pid 0x5B (not answered by stub)
+[t=060] B-STUB    OBD request mode 0x03 pid 0x00 (not answered by stub)
+[t=060] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=061] B-STUB    OBD request mode 0x04 pid 0x00 (not answered by stub)
+[t=065] B-STUB    OBD request mode 0x04 pid 0x00 (not answered by stub)
+[t=065] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[t=070] DASHBOARD speed=0.0 km/h pwm=0.0% battery=80.00% state=STOPPED media=OFF warnings=NONE
+[shutdown] sensor simulator exited with status 0
+[summary ] CAN frames seen=253 accepted=250 rejected(unknown_id=1 length=1 checksum=1 malformed=0) floods=1 flood_dropped=8 overflow_dropped=0
