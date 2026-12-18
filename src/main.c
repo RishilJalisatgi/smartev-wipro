@@ -6,13 +6,19 @@
 
 #include "controller.h"
 
+/* Provided by the telemetry module (src/personb/telemetry.c) when it is linked;
+ * weak so the controller still links standalone with the Person B stub. */
+int  telemetry_start(controller_t *c, const char *path) __attribute__((weak));
+void telemetry_finish(controller_t *c, int run_rc) __attribute__((weak));
+
 static void usage(const char *prog)
 {
     fprintf(stderr,
-            "usage: %s [--battery PCT] [--ticks N] [--tick-ms MS]\n"
+            "usage: %s [--battery PCT] [--ticks N] [--tick-ms MS] [--telemetry FILE]\n"
             "  --battery PCT  initial battery charge, 0..100 (default 80)\n"
             "  --ticks N      last tick to simulate (default 70)\n"
-            "  --tick-ms MS   real-time delay per tick (default 0 = as fast as possible)\n",
+            "  --tick-ms MS   real-time delay per tick (default 0 = as fast as possible)\n"
+            "  --telemetry FILE  also write JSON Lines telemetry (used by the dashboard)\n",
             prog);
 }
 
@@ -48,6 +54,7 @@ int main(int argc, char **argv)
 {
     controller_config_t cfg;
     controller_config_default(&cfg);
+    const char *telemetry_path = NULL;
 
     for (int i = 1; i < argc; i++) {
         const char *val;
@@ -79,6 +86,18 @@ int main(int argc, char **argv)
                 return 2;
             }
             cfg.tick_delay_ms = (uint32_t)d;
+        } else if (strncmp(argv[i], "--telemetry", 11) == 0) {
+            val = opt_value("--telemetry", argc, argv, &i);
+            if (!val || *val == '\0') {
+                fprintf(stderr, "invalid --telemetry value (expected a file path)\n");
+                usage(argv[0]);
+                return 2;
+            }
+            if (!telemetry_start) {
+                fprintf(stderr, "--telemetry: this build has no telemetry module\n");
+                return 2;
+            }
+            telemetry_path = val;
         } else {
             fprintf(stderr, "unknown argument: %s\n", argv[i]);
             usage(argv[0]);
@@ -90,7 +109,15 @@ int main(int argc, char **argv)
     if (controller_init(&ctrl, &cfg) != 0) {
         return 1;
     }
+    if (telemetry_path && telemetry_start(&ctrl, telemetry_path) != 0) {
+        fprintf(stderr, "cannot start telemetry to %s\n", telemetry_path);
+        controller_shutdown(&ctrl);
+        return 1;
+    }
     int run_rc = controller_run(&ctrl);
+    if (telemetry_path) {
+        telemetry_finish(&ctrl, run_rc);
+    }
     int stop_rc = controller_shutdown(&ctrl);
     return (run_rc == 0 && stop_rc == 0) ? 0 : 1;
 }

@@ -1,0 +1,17 @@
+SmartEV diagnostic trouble code report (end of drive, t=70s)
+
+Stored DTCs (0) - reported by OBD-II Mode 03:
+  CODE   DESCRIPTION                                 FIRST   LAST  COUNT  STATUS
+  (none)
+
+Cleared DTCs (9) - erased by OBD-II Mode 04, kept here as history:
+  CODE   DESCRIPTION                                 FIRST   LAST  COUNT  STATUS
+  U1001  CAN frame with unknown ID rejected            15s    15s      1  cleared by OBD Mode 04 at 65s
+  U1002  CAN frame with invalid length rejected        15s    15s      1  cleared by OBD Mode 04 at 65s
+  U1004  CAN bus flooding detected                     16s    16s      1  cleared by OBD Mode 04 at 65s
+  U1003  CAN frame checksum mismatch                   17s    17s      1  cleared by OBD Mode 04 at 65s
+  P1081  Vehicle speed above 80 km/h                   17s    50s      2  cleared by OBD Mode 04 at 65s
+  C1500  Automatic emergency braking (TTC < 2 s)       21s    21s      1  cleared by OBD Mode 04 at 65s
+  B1601  Road closure - route recalculated             25s    25s      1  cleared by OBD Mode 04 at 65s
+  U2001  V2V brake warning received                    35s    35s      1  cleared by OBD Mode 04 at 65s
+  P0A7E  Battery pack over-temperature (>60 C)         55s    55s      1  cleared by OBD Mode 04 at 65s

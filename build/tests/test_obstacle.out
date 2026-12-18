@@ -1,8 +1,0 @@
-[t=001] OBSTACLE  FUSION lidar 18.00 m (var 0.04) + camera 19.00 m (var 0.16) -> 18.20 m (var 0.032), closing 10.00 m/s, TTC 1.82 s < 2.0 s: BRAKE
-[t=011] OBSTACLE  obstacle cleared: braking released
-[t=002] OBSTACLE  FUSION lidar 19.99 m (var 0.04) + camera 19.99 m (var 0.16) -> 19.99 m (var 0.032), closing 10.00 m/s, TTC 2.00 s < 2.0 s: BRAKE
-[t=003] OBSTACLE  TTC 2.00 s >= 2.0 s (distance 20.00 m): braking released
-[t=003] OBSTACLE  FUSION lidar 18.00 m (var 0.04) + camera 19.00 m (var 0.16) -> 18.20 m (var 0.032), closing 9.90 m/s, TTC 1.84 s < 2.0 s: BRAKE
-[t=001] OBSTACLE  FUSION lidar 18.00 m (var 0.04) + camera 0.00 m (var 0.16) -> 18.00 m (var 0.040), closing 10.00 m/s, TTC 1.80 s < 2.0 s: BRAKE
-[t=001] OBSTACLE  FUSION lidar 18.00 m (var 0.04) + camera 19.00 m (var 0.16) -> 18.20 m (var 0.032), closing 10.00 m/s, TTC 1.82 s < 2.0 s: BRAKE
-test_obstacle: 66 checks, 0 failed -> PASS

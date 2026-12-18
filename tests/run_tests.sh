@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds and runs every Person A test (unit, mock integration, end-to-end).
+# Builds and runs every test: Person A (unit, mock integration, end-to-end)
+# and Person B (unit, real integration, integrated end-to-end).
 # Usage: bash tests/run_tests.sh      (all inside WSL/Linux, no chmod needed)
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 mkdir -p build/tests
@@ -31,7 +32,16 @@ build_run test_obstacle       tests/test_obstacle.c  $SRC/obstacle.c $SRC/vehicl
 build_run test_missions       tests/test_missions.c  $SRC/drive.c $SRC/pid.c $SRC/motor.c $SRC/arbitration.c $SRC/media.c $SRC/vehicle.c $SRC/warnings.c $SRC/logging.c $SRC/battery.c $SRC/obstacle.c -lm
 build_run test_controller_integration tests/test_controller_integration.c tests/mocks/personb_mock.c $(core_no_main) -lm
 
-bash tests/e2e.sh || status=1
+# Person B (src/personb/): unit tests and the real controller with the real Person B.
+PB=src/personb
+build_run test_navigation     tests/test_navigation.c $PB/navigation.c
+build_run test_diagnostics    tests/test_diagnostics.c $PB/dtc.c $PB/gps.c $PB/obd.c $PB/thermal.c $PB/v2v.c $SRC/can_frame.c
+build_run test_personb_integration tests/test_personb_integration.c $(core_no_main) $PB/*.c -lm
+
+# Person A's end-to-end log checks, against the log-only stub they were written for.
+PERSON_B_SRC=integration/stub/personb_stub.c bash tests/e2e.sh || status=1
+# End-to-end checks of the integrated program (Person A + Person B).
+bash tests/e2e_integrated.sh || status=1
 
 [ $status -eq 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED"
 exit $status
