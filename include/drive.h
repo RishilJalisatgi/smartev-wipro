@@ -4,6 +4,7 @@
 #define DRIVE_H
 
 #include <stdbool.h>
+#include "arbitration.h"
 #include "motor.h"
 #include "pid.h"
 #include "vehicle.h"
@@ -19,6 +20,10 @@ typedef struct {
     vehicle_state_t prev_state;
     bool            was_braking;
     bool            prev_overspeed;
+    /* Last arbitration result (read-only, for diagnostics / telemetry). */
+    double          last_target_kmh;
+    speed_source_t  last_source;
+    bool            last_brake;
 } drive_ctrl_t;
 
 void drive_init(drive_ctrl_t *d);

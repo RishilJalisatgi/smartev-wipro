@@ -16,6 +16,9 @@ void drive_init(drive_ctrl_t *d)
     d->prev_state = STATE_STOPPED;
     d->was_braking = false;
     d->prev_overspeed = false;
+    d->last_target_kmh = 0.0;
+    d->last_source = SRC_IDLE;
+    d->last_brake = false;
 }
 
 void drive_step(drive_ctrl_t *d, vehicle_t *v)
@@ -57,6 +60,9 @@ void drive_step(drive_ctrl_t *d, vehicle_t *v)
         duty = pwm_from_output(pid_update(&d->pid, out.target_kmh, v->measured_speed_dkmh / 10.0));
     }
     d->was_braking = out.brake;
+    d->last_target_kmh = out.target_kmh;
+    d->last_source = out.source;
+    d->last_brake = out.brake;
 
     motor_step(&d->motor, duty, out.brake, out.target_kmh, DRIVE_DT_S);
     if (out.target_kmh <= 0.0 && d->motor.speed_kmh <= STOPPED_SPEED_KMH) {

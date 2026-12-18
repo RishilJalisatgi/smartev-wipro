@@ -174,6 +174,9 @@ void controller_config_default(controller_config_t *cfg)
 
 int controller_init(controller_t *c, const controller_config_t *cfg)
 {
+    /* Line-buffered output before anything is printed (Person B logs during
+     * personb_init; setvbuf after the first output would have no effect). */
+    setvbuf(stdout, NULL, _IOLBF, 0);
     memset(c, 0, sizeof *c);
     c->cfg = *cfg;
     c->sensor.pid = -1;
@@ -220,7 +223,6 @@ int controller_init(controller_t *c, const controller_config_t *cfg)
     can_security_init(&c->security, &c->dispatch, CAN_FLOOD_LIMIT);
 
     signal(SIGPIPE, SIG_IGN);       /* report EPIPE as an error, don't die */
-    setvbuf(stdout, NULL, _IOLBF, 0);
 
     if (sensor_sim_start(&c->sensor) != 0) {
         fprintf(stderr, "controller: cannot start sensor simulator: %s\n", strerror(errno));

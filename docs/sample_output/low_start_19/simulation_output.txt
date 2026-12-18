@@ -1,0 +1,167 @@
+[t=000] NAV       A* initial route (0,0) -> (7,7) (14 steps): (0,0)->(0,1)->(0,2)->(0,3)->(0,4)->(0,5)->(0,6)->(0,7)->(1,7)->(2,7)->(3,7)->(4,7)->(5,7)->(6,7)->(7,7)
+[t=000] NAV       map      0 1 2 3 4 5 6 7   (V vehicle, G goal, * route, # blocked, X closed)
+[t=000] NAV       map  0   V * * * * * * *
+[t=000] NAV       map  1   . # # # # . . *
+[t=000] NAV       map  2   . . . . # . . *
+[t=000] NAV       map  3   . . # . # . # *
+[t=000] NAV       map  4   . . # . . . # *
+[t=000] NAV       map  5   . . # # # # . *
+[t=000] NAV       map  6   . . . . . . # *
+[t=000] NAV       map  7   . . . # . . . G
+[t=000] V2V       listening on UDP 127.0.0.1:5005; neighbouring vehicle VEH-B pid=26059 on 127.0.0.1:5006
+[boot   ] controller pid=26058 started sensor simulator pid=26060 (pipes: sync + frames)
+[boot   ] initial battery 19.00%, drive length 70 s
+[t=000] DRIVER    request 40 km/h
+[t=000] THERMAL   coolant 70.0 C (0x140)
+[t=000] THERMAL   battery temperature 35.0 C (0x150)
+[t=000] GPS       (0,0) lat=12.9340 lon=77.5340 -> gps.csv
+[t=000] WAKE      driver request 40 km/h: vehicle awake, music started
+[t=000] STATE     STOPPED -> SLOW (source: low-battery, target 30 km/h, speed 11.5 km/h, music PLAYING)
+[t=000] WARNING   LOW BATTERY: charge 18.44% < 20%, speed limited to 30 km/h
+[t=000] DASHBOARD speed=11.5 km/h pwm=100.0% battery=18.44% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=001] DTC       stored P0A7D: Battery state of charge low (<20%)
+[t=005] NAV       moved to (0,1), 13 steps to destination
+[t=005] GPS       (0,1) lat=12.9340 lon=77.5345 -> gps.csv
+[t=005] DASHBOARD speed=30.0 km/h pwm=33.3% battery=15.67% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=010] DRIVER    request 90 km/h
+[t=010] NAV       moved to (0,2), 12 steps to destination
+[t=010] GPS       (0,2) lat=12.9340 lon=77.5350 -> gps.csv
+[t=010] DASHBOARD speed=30.0 km/h pwm=34.0% battery=12.89% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=012] V2V       ignored unrelated message "WEATHER|RAIN|VEH-C" from 127.0.0.1:5006
+[t=015] SECURITY  REJECT unknown CAN id 0x666 (len 2)
+[t=015] SECURITY  REJECT wrong length id 0x100: got 5, expected 2
+[t=015] NAV       moved to (0,3), 11 steps to destination
+[t=015] GPS       (0,3) lat=12.9340 lon=77.5355 -> gps.csv
+[t=015] DTC       stored U1001: CAN frame with unknown ID rejected
+[t=015] DTC       stored U1002: CAN frame with invalid length rejected
+[t=015] DASHBOARD speed=30.0 km/h pwm=34.0% battery=10.11% state=SLOW media=PLAYING warnings=LOW_BATTERY|CAN_UNKNOWN_ID|CAN_BAD_LENGTH
+[t=016] SECURITY  FLOOD id 0x100: 8 frames in one tick (limit 5), frames dropped
+[t=016] DTC       stored U1004: CAN bus flooding detected
+[t=017] SECURITY  REJECT bad checksum id 0x100: got 0x74, expected 0x2E
+[t=017] DTC       stored U1003: CAN frame checksum mismatch
+[t=020] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=020] CAMERA    distance 19.00 m
+[t=020] NAV       moved to (0,4), 10 steps to destination
+[t=020] GPS       (0,4) lat=12.9340 lon=77.5360 -> gps.csv
+[t=020] OBSTACLE  FUSION lidar 18.00 m (var 0.04) + camera 19.00 m (var 0.16) -> 18.20 m (var 0.032), closing 10.00 m/s, TTC 1.82 s < 2.0 s: BRAKE
+[t=020] STATE     SLOW -> BRAKE (source: obstacle, target 0 km/h, speed 17.6 km/h, music MUTED)
+[t=020] REGEN     speed lost 12.4 km/h: +0.248% charge (7.889% -> 7.581%)
+[t=020] DASHBOARD speed=17.6 km/h pwm=0.0% battery=7.58% state=BRAKE media=MUTED warnings=LOW_BATTERY|OBSTACLE
+[t=021] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=021] CAMERA    distance 19.00 m
+[t=021] V2V       sent "SMARTEV-V2V|BRAKE|EV-01|1" to 127.0.0.1:5006
+[t=021] V2V       VEH-B received 1 of our broadcast(s)
+[t=021] DTC       stored C1500: Automatic emergency braking (TTC < 2 s)
+[t=021] REGEN     speed lost 11.3 km/h: +0.226% charge (7.581% -> 7.252%)
+[t=022] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=022] CAMERA    distance 19.00 m
+[t=022] REGEN     speed lost 6.3 km/h: +0.126% charge (7.252% -> 7.378%)
+[t=023] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=023] CAMERA    distance 19.00 m
+[t=023] STATE     BRAKE -> STOPPED (source: obstacle, target 0 km/h, speed 0.0 km/h, music MUTED)
+[t=024] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=024] CAMERA    distance 19.00 m
+[t=025] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=025] CAMERA    distance 19.00 m
+[t=025] NAV       ROAD CLOSED at (4,7) via CAN 0x160 - on the current route, recalculating
+[t=025] DTC       stored B1601: Road closure - route recalculated
+[t=025] NAV       recalculating route with A* from current position (0,4)
+[t=025] NAV       new route (18 steps): (0,4)->(0,3)->(0,2)->(0,1)->(0,0)->(1,0)->(2,0)->(2,1)->(3,1)->(4,1)->(5,1)->(6,1)->(6,2)->(6,3)->(6,4)->(6,5)->(7,5)->(7,6)->(7,7)
+[t=025] NAV       map      0 1 2 3 4 5 6 7   (V vehicle, G goal, * route, # blocked, X closed)
+[t=025] NAV       map  0   * * * * V . . .
+[t=025] NAV       map  1   * # # # # . . .
+[t=025] NAV       map  2   * * . . # . . .
+[t=025] NAV       map  3   . * # . # . # .
+[t=025] NAV       map  4   . * # . . . # X
+[t=025] NAV       map  5   . * # # # # . .
+[t=025] NAV       map  6   . * * * * * # .
+[t=025] NAV       map  7   . . . # . * * G
+[t=025] NAV       holding at (0,4): vehicle not moving (STOPPED, 0.0 km/h)
+[t=025] GPS       (0,4) lat=12.9340 lon=77.5360 -> gps.csv
+[t=025] DASHBOARD speed=0.0 km/h pwm=0.0% battery=7.38% state=STOPPED media=MUTED warnings=LOW_BATTERY|OBSTACLE
+[t=026] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=026] CAMERA    distance 19.00 m
+[t=027] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=027] CAMERA    distance 19.00 m
+[t=028] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=028] CAMERA    distance 19.00 m
+[t=029] LIDAR     distance 18.00 m, closing 10.00 m/s
+[t=029] CAMERA    distance 19.00 m
+[t=030] OBSTACLE  sensors report obstacle cleared
+[t=030] NAV       holding at (0,4): vehicle not moving (STOPPED, 0.0 km/h)
+[t=030] GPS       (0,4) lat=12.9340 lon=77.5360 -> gps.csv
+[t=030] OBSTACLE  obstacle cleared: braking released
+[t=030] STATE     STOPPED -> SLOW (source: low-battery, target 30 km/h, speed 11.5 km/h, music PLAYING)
+[t=030] DASHBOARD speed=11.5 km/h pwm=100.0% battery=6.82% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=033] V2V       ignored unrelated message "SMARTEV-V2V|HELLO|VEH-B|7" from 127.0.0.1:5006
+[t=035] V2V       BRAKE warning from VEH-B (seq 8, 127.0.0.1:5006) -> limit 20 km/h for 5 s (t=35..39)
+[t=035] DTC       stored U2001: V2V brake warning received
+[t=035] NAV       moved to (0,3), 17 steps to destination
+[t=035] GPS       (0,3) lat=12.9340 lon=77.5355 -> gps.csv
+[t=035] REGEN     speed lost 10.0 km/h: +0.200% charge (4.600% -> 4.244%)
+[t=035] DASHBOARD speed=20.0 km/h pwm=0.0% battery=4.24% state=SLOW media=PLAYING warnings=LOW_BATTERY|V2V
+[t=040] V2V       5 s speed restriction ended (t=35..39)
+[t=040] NAV       moved to (0,2), 16 steps to destination
+[t=040] GPS       (0,2) lat=12.9340 lon=77.5350 -> gps.csv
+[t=040] DASHBOARD speed=25.7 km/h pwm=66.7% battery=1.47% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=045] THERMAL   coolant 95.0 C (0x140)
+[t=045] THERMAL   COOLING FAN ON: coolant 95.0 C >= 90.0 C
+[t=045] NAV       moved to (0,1), 15 steps to destination
+[t=045] GPS       (0,1) lat=12.9340 lon=77.5345 -> gps.csv
+[t=045] DASHBOARD speed=30.0 km/h pwm=32.5% battery=0.00% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=050] THERMAL   coolant 78.0 C (0x140)
+[t=050] THERMAL   COOLING FAN OFF: coolant 78.0 C <= 80.0 C
+[t=050] NAV       moved to (0,0), 14 steps to destination
+[t=050] GPS       (0,0) lat=12.9340 lon=77.5340 -> gps.csv
+[t=050] DASHBOARD speed=30.0 km/h pwm=32.5% battery=0.00% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=055] THERMAL   battery temperature 65.0 C (0x150)
+[t=055] THERMAL   BATTERY OVER-TEMPERATURE: 65.0 C > 60.0 C -> battery fault, controlled stop
+[t=055] DTC       stored P0A7E: Battery pack over-temperature (>60 C)
+[t=055] NAV       moved to (1,0), 13 steps to destination
+[t=055] GPS       (1,0) lat=12.9345 lon=77.5340 -> gps.csv
+[t=055] STATE     SLOW -> BRAKE (source: battery-fault, target 0 km/h, speed 17.6 km/h, music MUTED)
+[t=055] REGEN     speed lost 12.4 km/h: +0.248% charge (0.000% -> 0.248%)
+[t=055] DASHBOARD speed=17.6 km/h pwm=0.0% battery=0.25% state=BRAKE media=MUTED warnings=LOW_BATTERY|BATTERY_FAULT
+[t=056] V2V       sent "SMARTEV-V2V|BRAKE|EV-01|2" to 127.0.0.1:5006
+[t=056] V2V       VEH-B received 2 of our broadcast(s)
+[t=056] REGEN     speed lost 11.3 km/h: +0.226% charge (0.248% -> 0.226%)
+[t=057] REGEN     speed lost 6.3 km/h: +0.126% charge (0.226% -> 0.352%)
+[t=058] STATE     BRAKE -> STOPPED (source: battery-fault, target 0 km/h, speed 0.0 km/h, music MUTED)
+[t=060] NAV       holding at (1,0): vehicle not moving (STOPPED, 0.0 km/h)
+[t=060] GPS       (1,0) lat=12.9345 lon=77.5340 -> gps.csv
+[t=060] OBD       REQUEST  0x7DF [01 0D] Mode 01 PID 0x0D vehicle speed
+[t=060] OBD       RESPONSE 0x7E8 [03 41 0D 00 55 55 55] chk 0xA8
+[t=060] OBD       DECODED  speed = 0 km/h (A=0)
+[t=060] OBD       REQUEST  0x7DF [01 05] Mode 01 PID 0x05 coolant temperature
+[t=060] OBD       RESPONSE 0x7E8 [03 41 05 76 55 55 55] chk 0xD6
+[t=060] OBD       DECODED  coolant = 78 C (A=118, A-40)
+[t=060] OBD       REQUEST  0x7DF [01 5B] Mode 01 PID 0x5B EV battery charge
+[t=060] OBD       RESPONSE 0x7E8 [03 41 5B 01 55 55 55] chk 0xFF
+[t=060] OBD       DECODED  battery charge = 0.4 % (A=1, A*100/255)
+[t=060] OBD       REQUEST  0x7DF [03 00] Mode 03 read stored DTCs
+[t=060] OBD       RESPONSE 0x7E8 [10 14 43 09 0A 7D D0] chk 0x0F
+[t=060] OBD       RESPONSE 0x7E8 [21 D0 02 D0 04 D0 03] chk 0x46
+[t=060] OBD       RESPONSE 0x7E8 [22 00 96 01 E0 01 0A] chk 0xC7
+[t=060] OBD       DECODED  9 stored DTC(s): P0A7D U1001 U1002 U1004 U1003 C1500 B1601 U2001 P0A7E
+[t=060] DASHBOARD speed=0.0 km/h pwm=0.0% battery=0.35% state=STOPPED media=MUTED warnings=LOW_BATTERY|BATTERY_FAULT
+[t=061] OBD       REQUEST  0x7DF [04 00] Mode 04 clear DTCs
+[t=061] OBD       RESPONSE 0x7E8 [03 7F 04 22 55 55 55] chk 0xBD
+[t=061] OBD       DECODED  negative response to mode 0x04: NRC 0x22 (conditions not correct)
+[t=061] DTC       OBD Mode 04 refused: battery over-temperature still active, DTCs kept
+[t=065] THERMAL   battery temperature 40.0 C (0x150)
+[t=065] THERMAL   battery temperature 40.0 C <= 60.0 C -> battery fault cleared (P0A7E kept)
+[t=065] THERMAL   no other safety hold active -> vehicle may resume
+[t=065] NAV       holding at (1,0): vehicle not moving (STOPPED, 0.0 km/h)
+[t=065] GPS       (1,0) lat=12.9345 lon=77.5340 -> gps.csv
+[t=065] OBD       REQUEST  0x7DF [04 00] Mode 04 clear DTCs
+[t=065] OBD       RESPONSE 0x7E8 [01 44 55 55 55 55 55] chk 0xA2
+[t=065] OBD       DECODED  DTCs cleared
+[t=065] DTC       OBD Mode 04: 9 stored DTC(s) cleared (kept in the report as history)
+[t=065] STATE     STOPPED -> SLOW (source: low-battery, target 30 km/h, speed 11.5 km/h, music PLAYING)
+[t=065] DASHBOARD speed=11.5 km/h pwm=100.0% battery=0.00% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[t=070] NAV       moved to (2,0), 12 steps to destination
+[t=070] GPS       (2,0) lat=12.9350 lon=77.5340 -> gps.csv
+[t=070] DASHBOARD speed=30.0 km/h pwm=33.3% battery=0.00% state=SLOW media=PLAYING warnings=LOW_BATTERY
+[shutdown] sensor simulator exited with status 0
+[shutdown] person B: gps.csv 15 rows, dtc_report.txt written (0 stored, 9 cleared), V2V rx=3 (brake 1, ignored 2) tx=2, peer exited 0
+[summary ] CAN frames seen=253 accepted=250 rejected(unknown_id=1 length=1 checksum=1 malformed=0) floods=1 flood_dropped=8 overflow_dropped=0
