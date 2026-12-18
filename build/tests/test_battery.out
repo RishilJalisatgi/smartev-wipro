@@ -1,0 +1,11 @@
+[t=002] REGEN     speed lost 50.0 km/h: +1.000% charge (49.444% -> 49.889%)
+[t=003] REGEN     speed lost 40.0 km/h: +0.800% charge (49.889% -> 50.689%)
+[t=002] REGEN     speed lost 100.0 km/h: +0.656% charge (99.344% -> 100.000%)
+[t=002] REGEN     speed lost 120.0 km/h: +0.556% charge (99.444% -> 100.000%)
+[t=001] WARNING   LOW BATTERY: charge 0.00% < 20%, speed limited to 30 km/h
+[t=002] WARNING   LOW BATTERY: charge 19.89% < 20%, speed limited to 30 km/h
+[t=001] WARNING   LOW BATTERY: charge 19.44% < 20%, speed limited to 30 km/h
+[t=001] WARNING   LOW BATTERY: charge 19.34% < 20%, speed limited to 30 km/h
+[t=002] REGEN     speed lost 60.0 km/h: +1.200% charge (19.344% -> 20.544%)
+[t=002] WARNING   low battery cleared: charge 20.54% >= 20%
+test_battery: 34 checks, 0 failed -> PASS
