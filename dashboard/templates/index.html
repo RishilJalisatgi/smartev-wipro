@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartEV Control Room</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true">
+      <path d="M18 3 7 18h7l-2 11 11-15h-7z" fill="currentColor"/>
+    </svg>
+    <div>
+      <div class="brand-name">SmartEV</div>
+      <div class="brand-sub">Vehicle control room</div>
+    </div>
+  </div>
+
+  <div class="top-metrics">
+    <div class="top-metric">
+      <span class="label">Simulation</span>
+      <span id="sim-status" class="pill pill-idle"><i></i><b>Idle</b></span>
+    </div>
+    <div class="top-metric time">
+      <span class="label">Sim time</span>
+      <span class="value"><b id="sim-time">--</b><small> / <span id="sim-duration">70</span> s</small></span>
+      <div class="progress"><div id="sim-progress"></div></div>
+    </div>
+    <div class="top-metric">
+      <span class="label">Vehicle state</span>
+      <span id="veh-state" class="state-badge state-none">--</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label class="ctl">
+      <span>Scenario</span>
+      <select id="scenario"></select>
+    </label>
+    <label class="ctl">
+      <span>Speed</span>
+      <select id="tick-ms"></select>
+    </label>
+    <button id="btn-start" class="btn btn-primary" type="button">Start</button>
+    <button id="btn-pause" class="btn" type="button" disabled>Pause</button>
+    <button id="btn-reset" class="btn" type="button">Reset</button>
+  </div>
+</header>
+
+<section id="alerts" class="alerts" aria-live="polite"></section>
+<div id="banner" class="banner" hidden></div>
+
+<main class="grid">
+  <!-- ============ VEHICLE TELEMETRY ============ -->
+  <section class="panel p-vehicle">
+    <h2>Vehicle telemetry</h2>
+    <div class="gauge-wrap">
+      <svg id="gauge" viewBox="0 0 300 258" role="img" aria-label="Speed gauge"></svg>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><span>Target speed</span><b id="v-target">--</b></div>
+      <div class="kv"><span>Driver request</span><b id="v-request">--</b></div>
+      <div class="kv"><span>Driving state</span><b id="v-state">--</b></div>
+      <div class="kv"><span>Speed set by</span><b id="v-reason">--</b></div>
+    </div>
+    <div class="bar-row">
+      <span>PWM duty</span>
+      <div class="hbar"><div id="bar-pwm" class="fill fill-s1"></div></div>
+      <b id="v-pwm">--</b>
+    </div>
+    <div class="bar-row">
+      <span>Friction brake</span>
+      <div class="hbar"><div id="bar-brake" class="fill fill-s2"></div></div>
+      <b id="v-brake">--</b>
+    </div>
+    <div class="kv-inline"><span>Media</span><b id="v-media">--</b></div>
+  </section>
+
+  <!-- ============ NAVIGATION ============ -->
+  <section class="panel p-nav">
+    <h2>Navigation <small>A* on the 8 x 8 grid</small></h2>
+    <div class="nav-wrap">
+      <svg id="navgrid" viewBox="0 0 368 368" role="img" aria-label="Navigation grid"></svg>
+    </div>
+    <div class="nav-legend">
+      <span><i class="lg lg-veh"></i>Vehicle</span>
+      <span><i class="lg lg-goal"></i>Destination</span>
+      <span><i class="lg lg-route"></i>Current route</span>
+      <span><i class="lg lg-init"></i>Initial route</span>
+      <span><i class="lg lg-block"></i>Blocked</span>
+      <span><i class="lg lg-closed"></i>Road closed</span>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><span>Position</span><b id="n-pos">--</b></div>
+      <div class="kv"><span>Steps to destination</span><b id="n-steps">--</b></div>
+      <div class="kv"><span>Cells driven</span><b id="n-moved">--</b></div>
+      <div class="kv"><span>Route</span><b id="n-route">--</b></div>
+    </div>
+  </section>
+
+  <!-- ============ SAFETY ============ -->
+  <section class="panel p-safety">
+    <h2>Safety monitoring</h2>
+    <div class="sensor-grid">
+      <div class="stat"><span>LiDAR</span><b id="s-lidar">--</b></div>
+      <div class="stat"><span>Camera</span><b id="s-camera">--</b></div>
+      <div class="stat"><span>Fused distance</span><b id="s-fused">--</b></div>
+      <div class="stat"><span>Closing speed</span><b id="s-closing">--</b></div>
+    </div>
+    <div class="ttc">
+      <div class="ttc-head"><span>Time to collision</span><b id="s-ttc">--</b></div>
+      <div class="ttc-track"><div id="ttc-fill"></div><div class="ttc-mark" title="2 s brake threshold"></div></div>
+      <div class="ttc-scale"><span>0 s</span><span>2 s brake threshold</span><span>5 s</span></div>
+    </div>
+    <div class="indicator-row">
+      <span id="ind-autobrake" class="ind">Auto brake</span>
+      <span id="ind-v2v" class="ind">V2V limit</span>
+      <span id="ind-can" class="ind">CAN attack</span>
+    </div>
+    <h3>V2V messages <small id="v2v-sub">UDP 127.0.0.1:5005</small></h3>
+    <ul id="v2v-log" class="log small-log"><li class="empty">No V2V traffic yet</li></ul>
+    <h3>CAN bus</h3>
+    <div class="can-grid">
+      <div><span>Received</span><b id="c-rx">--</b></div>
+      <div><span>Accepted</span><b id="c-acc">--</b></div>
+      <div><span>Unknown ID</span><b id="c-id">--</b></div>
+      <div><span>Bad length</span><b id="c-len">--</b></div>
+      <div><span>Bad checksum</span><b id="c-chk">--</b></div>
+      <div><span>Flood drops</span><b id="c-flood">--</b></div>
+    </div>
+    <ul id="can-log" class="log small-log"><li class="empty">No CAN security events</li></ul>
+  </section>
+
+  <!-- ============ BATTERY ============ -->
+  <section class="panel p-battery">
+    <h2>Battery monitoring</h2>
+    <div class="hero-row">
+      <div class="hero"><span>State of charge</span><b id="b-soc">--</b></div>
+      <div class="hero-side">
+        <div class="kv"><span>Battery temp</span><b id="b-temp">--</b></div>
+        <div id="b-regen" class="regen">Regen idle</div>
+      </div>
+    </div>
+    <div class="soc-bar"><div id="b-socbar"></div><i class="mark-20" title="20 % low"></i></div>
+    <div class="chip-row" id="b-chips"></div>
+    <div class="chart-box"><canvas id="chart-soc"></canvas></div>
+  </section>
+
+  <!-- ============ THERMAL ============ -->
+  <section class="panel p-thermal">
+    <h2>Thermal monitoring</h2>
+    <div class="hero-row">
+      <div class="hero"><span>Coolant</span><b id="t-cool">--</b></div>
+      <div class="hero"><span>Battery</span><b id="t-batt">--</b></div>
+      <div class="fan" id="t-fan">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><g class="blades">
+          <path d="M20 20 C18 10 22 4 27 6 C30 10 24 16 20 20Z"/>
+          <path d="M20 20 C30 18 36 22 34 27 C30 30 24 24 20 20Z"/>
+          <path d="M20 20 C22 30 18 36 13 34 C10 30 16 24 20 20Z"/>
+          <path d="M20 20 C10 22 4 18 6 13 C10 10 16 16 20 20Z"/>
+        </g><circle cx="20" cy="20" r="3"/></svg>
+        <span id="t-fan-label">Fan --</span>
+      </div>
+    </div>
+    <div class="thresholds" id="t-thresholds">--</div>
+    <div class="chip-row" id="t-chips"></div>
+    <div class="chart-box"><canvas id="chart-temp"></canvas></div>
+  </section>
+
+  <!-- ============ SPEED HISTORY ============ -->
+  <section class="panel p-speed">
+    <h2>Speed history</h2>
+    <div class="chart-box tall"><canvas id="chart-speed"></canvas></div>
+  </section>
+
+  <!-- ============ DIAGNOSTICS ============ -->
+  <section class="panel p-dtc">
+    <h2>Diagnostic trouble codes <small>linked list, live</small></h2>
+    <div class="table-wrap">
+      <table class="tbl" id="dtc-table">
+        <thead><tr><th>Code</th><th>Description</th><th class="num">First</th><th class="num">Last</th><th class="num">Count</th><th>Status</th></tr></thead>
+        <tbody><tr class="empty"><td colspan="6">No trouble codes stored</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel p-obd">
+    <h2>OBD-II responses <small>CAN 0x7DF / 0x7E8</small></h2>
+    <div id="obd-list" class="obd-list"><div class="empty">The scan tool connects at t = 60 s</div></div>
+  </section>
+
+  <section class="panel p-gps">
+    <h2>GPS log <small>gps.csv, every 5 s</small></h2>
+    <div class="gps-now"><span>Last fix</span><b id="g-now">--</b></div>
+    <div class="table-wrap">
+      <table class="tbl" id="gps-table">
+        <thead><tr><th class="num">Time</th><th class="num">Row</th><th class="num">Col</th><th class="num">Latitude</th><th class="num">Longitude</th></tr></thead>
+        <tbody><tr class="empty"><td colspan="5">No GPS fixes yet</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel p-events">
+    <h2>Event log</h2>
+    <ul id="event-log" class="log"><li class="empty">Start a simulation to see events</li></ul>
+  </section>
+
+  <!-- ============ RUN / FILES / VERIFY ============ -->
+  <section class="panel p-run">
+    <h2>Run</h2>
+    <div class="run-info" id="run-info">No run yet.</div>
+    <div class="run-files" id="run-files"></div>
+    <button id="btn-verify" class="btn" type="button" disabled>Verify telemetry against C output files</button>
+    <ul id="verify-list" class="verify-list"></ul>
+  </section>
+
+  <section class="panel p-table">
+    <details>
+      <summary>Telemetry table (every tick)</summary>
+      <div class="table-wrap tall-table">
+        <table class="tbl" id="tick-table">
+          <thead><tr><th class="num">t</th><th>State</th><th class="num">Speed</th><th class="num">Target</th><th class="num">PWM</th><th class="num">Brake</th><th class="num">SOC %</th><th class="num">Coolant</th><th class="num">Batt C</th><th>Fan</th><th>Pos</th><th>Warnings</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">Every value on this page comes from <code>telemetry.jsonl</code> written by the running C controller <code>build/smartev</code>.</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

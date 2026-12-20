@@ -1,0 +1,2 @@
+# Same distances as the assignment but closing at only 8 m/s: TTC 18.2 / 8 = 2.28 s, no braking.
+closing_mps = 8.0

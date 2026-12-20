@@ -1,0 +1,7 @@
+# Battery overheats earlier (40 s, 70 C) and cools at 60 s; obstacle comes at 12 s with a closer camera reading.
+battery_hot_tick  = 40
+battery_hot_c     = 70
+battery_cool_tick = 60
+obstacle_start_tick = 12
+obstacle_clear_tick = 18
+camera_m = 17.0

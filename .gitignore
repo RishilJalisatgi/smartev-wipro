@@ -1,0 +1,48 @@
+# ---- Build outputs ----
+build/
+*.o
+*.out
+*.exe
+*.a
+*.so
+*.dSYM/
+
+# ---- Simulation outputs (regenerate with: bash run.sh / bash run_scenarios.sh) ----
+logs/*.log
+output/
+/gps.csv
+/dtc_report.txt
+*.jsonl
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ---- Secrets and environment files ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- Editors / IDEs ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Local tool / session files ----
+*.local.json
+
+# ---- Temporary files ----
+*.tmp
+*.bak

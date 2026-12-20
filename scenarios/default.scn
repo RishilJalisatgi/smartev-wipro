@@ -1,0 +1,43 @@
+# SmartEV scenario file - these are the assignment's values (the built-in default).
+# Usage:  bash run.sh --scenario scenarios/default.scn
+# Format: key = value     ('#' starts a comment; unknown keys are an error)
+# Ticks are seconds of vehicle time (0..65535). The UDP V2V neighbour keeps its own timing.
+
+# Missions 1 and 2: driver requests
+driver_request_1_tick = 0
+driver_request_1_kmh  = 40
+driver_request_2_tick = 10
+driver_request_2_kmh  = 90
+
+# Mission 3: obstacle (LiDAR/camera distance in metres, closing speed in m/s)
+obstacle_start_tick = 20
+obstacle_clear_tick = 30
+lidar_m     = 18.0
+camera_m    = 19.0
+closing_mps = 10.0
+
+# Mission 4: road closed (row/column 0..7)
+road_closed_tick = 25
+road_closed_row  = 4
+road_closed_col  = 7
+
+# Mission 7: attack at attack_tick (unknown ID + wrong length), flood of N speed frames, bad checksum
+attack_tick       = 15
+flood_tick        = 16
+flood_frames      = 8
+bad_checksum_tick = 17
+
+# Mission 6: coolant and battery temperature (deg C) and OBD-II request times
+coolant_normal_c  = 70
+coolant_hot_tick  = 45
+coolant_hot_c     = 95
+coolant_cool_tick = 50
+coolant_cool_c    = 78
+battery_normal_c  = 35
+battery_hot_tick  = 55
+battery_hot_c     = 65
+battery_cool_tick = 65
+battery_cool_c    = 40
+obd_read_tick          = 60
+obd_clear_refused_tick = 61
+obd_clear_ok_tick      = 65
